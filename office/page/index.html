@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>InsightHub AI</title>
+<meta name="description" content="A pixel-art office where eight AI agents make a daily news briefing and answer questions, with a source for every sentence. By Yuvraj Thorat.">
+<meta name="author" content="Yuvraj Thorat">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b3340">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="InsightHub">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="preload" href="fonts/pixelify-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<header>
+  <div class="brand"><h1>InsightHub AI</h1><p>by Yuvraj Thorat</p></div>
+  <button type="button" id="open-saved" hidden>Saved</button>
+  <button type="button" id="open-settings" hidden>Settings</button>
+  <button type="button" id="open-about">About</button>
+</header>
+
+<main>
+  <section class="office" aria-label="The office">
+    <div class="room"><canvas aria-hidden="true"></canvas><div class="desks"></div></div>
+    <p class="now"><span id="now" role="status">Opening the office</span><span id="clock"></span></p>
+  </section>
+
+  <div class="side">
+    <section class="work" aria-label="Put the agents to work">
+      <form id="door" hidden>
+        <button type="button" class="go" id="play">See an example</button>
+        <p class="hint">A recorded briefing with invented news. You don’t need a password for it.</p>
+        <label for="password">Owner’s password</label>
+        <input type="text" autocomplete="username" value="owner" hidden>
+        <div class="field"><input id="password" type="password" autocomplete="current-password" required><button type="submit">Sign in</button></div>
+      </form>
+
+      <div id="idle" hidden>
+        <p class="notice" id="no-key" hidden></p>
+        <button type="button" class="go" id="make">Make today’s briefing</button>
+        <p class="hint" id="cost"></p>
+        <form id="ask">
+          <label for="question">Ask your agents a question</label>
+          <div class="field"><input id="question" type="text" autocomplete="off" maxlength="300" enterkeyhint="send"><button type="submit">Ask</button></div>
+        </form>
+        <div class="ideas" id="ideas"></div>
+        <details id="choose">
+          <summary>Choose who works on the briefing</summary>
+          <div class="crew" id="crew"></div>
+        </details>
+      </div>
+
+      <div id="busy" hidden>
+        <ul id="progress"></ul>
+        <p class="hint" id="leave"></p>
+        <button type="button" id="stop">Stop</button>
+      </div>
+      <p id="trouble" role="alert" hidden></p>
+    </section>
+
+    <article id="report"></article>
+  </div>
+</main>
+
+<dialog id="agent" aria-labelledby="agent-name"></dialog>
+
+<dialog id="saved" aria-labelledby="saved-title">
+  <form method="dialog"><button aria-label="Close" class="x">×</button></form>
+  <h2 id="saved-title">Saved</h2>
+  <ul id="saved-list"></ul>
+</dialog>
+
+<dialog id="settings" aria-labelledby="settings-title">
+  <form method="dialog"><button aria-label="Close" class="x">×</button></form>
+  <h2 id="settings-title">Settings</h2>
+  <div id="settings-body"></div>
+</dialog>
+
+<dialog id="about" aria-labelledby="about-title">
+  <form method="dialog"><button aria-label="Close" class="x">×</button></form>
+  <h2 id="about-title">How the office works</h2>
+  <p>Six agents read news feeds, official sites and market data, each in its own field. The source checker compares every sentence with the source it cites. The main agent writes the report. What you see them do in the office is what they are doing.</p>
+
+  <h3>What the labels mean</h3>
+  <dl class="labels">
+    <dt class="kind fact">Fact</dt><dd>A source says so. Next to it you see who stands behind it: official statement, one outlet, or several outlets that work independently.</dd>
+    <dt class="kind allegation">Allegation</dt><dd>Someone accuses someone else. It has not been confirmed.</dd>
+    <dt class="kind analysis">Analysis</dt><dd>What it means, reasoned from the facts.</dd>
+    <dt class="kind forecast">Forecast</dt><dd>What could happen. Never a certainty.</dd>
+    <dt>Confidence</dt><dd>High, medium or low. Fixed rules work it out from the sources. The AI has no say in it.</dd>
+  </dl>
+
+  <h3>Good to know</h3>
+  <ul>
+    <li>AI writes the stories from the linked sources. Open the links before you rely on something important.</li>
+    <li>Checking shows that a source says something. It doesn’t prove that the source is right.</li>
+    <li>Prices can be delayed. Nothing here is investment or legal advice.</li>
+  </ul>
+
+  <div id="install">
+    <h3>Put it on your home screen</h3>
+    <button type="button" class="go" id="install-app" hidden>Install InsightHub</button>
+    <p id="install-how"></p>
+  </div>
+
+  <button type="button" id="sign-out" hidden>Sign out on this device</button>
+
+  <p class="credits">InsightHub AI was created by Yuvraj Thorat. The office art and characters come from <a href="https://github.com/pixel-agents-hq/pixel-agents" target="_blank" rel="noopener">Pixel Agents</a> by Pablo De Lucca (MIT license), whose characters are based on <a href="https://jik-a-4.itch.io/metrocity-free-topdown-character-pack" target="_blank" rel="noopener">Metro City</a> by JIK-A-4. The license texts are in <a href="CREDITS.txt" target="_blank">CREDITS.txt</a>.</p>
+</dialog>
+
+<script src="js/from-disk.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

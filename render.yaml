@@ -1,0 +1,20 @@
+# Tells render.com how to run InsightHub. In the Render dashboard: New > Blueprint, then choose this repository.
+services:
+  - type: web
+    name: insighthub
+    runtime: python
+    plan: free
+    region: virginia
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m insighthub office
+    healthCheckPath: /api/hello
+    envVars:
+      # Render asks for these three when you create the service. They are never written in this file.
+      - key: APP_PASSWORD      # choose one: at least 8 characters, used to sign in on your phone
+        sync: false
+      - key: OPENAI_API_KEY    # from https://platform.openai.com/api-keys
+        sync: false
+      - key: DATABASE_URL      # the connection string from https://neon.com, it starts with postgresql://
+        sync: false
+      - key: MALLOC_ARENA_MAX  # keeps memory use well below the free plan's 512 MB
+        value: "2"

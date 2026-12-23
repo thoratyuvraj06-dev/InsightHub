@@ -1,0 +1,307 @@
+# Where InsightHub AI looks for information. Edit freely. The next start of
+# "Start InsightHub.bat" tests the list and writes the result to data/check.txt.
+# To test it by hand:
+#     python -m insighthub check
+#
+# confirmed: true   in December 2026 the address worked, or its publisher or a feed
+#                   catalog in daily use listed it.
+# confirmed: false  the usual address for that section, but not seen working yet.
+#                   A feed that fails is skipped, never fatal.
+#
+# for:  which agent reads the feed, and the topic its items start under.
+# skip: leaves out items whose title matches this pattern (a regular expression).
+#
+# Not in the list, because they refuse programs like this one (December 2026): The
+# Guardian, Euronews and travel.state.gov. The State Department's visa rules still
+# arrive through the Federal Register.
+
+publishers:
+  # --- official sources
+  uscis:          {name: U.S. Citizenship and Immigration Services, type: official, domains: [uscis.gov]}
+  ice:            {name: U.S. Immigration and Customs Enforcement, type: official, domains: [ice.gov]}
+  dhs:            {name: U.S. Department of Homeland Security, type: official, domains: [dhs.gov]}
+  state_dept:     {name: U.S. Department of State, type: official, domains: [state.gov]}
+  dol:            {name: U.S. Department of Labor, type: official, domains: [dol.gov]}
+  bls:            {name: U.S. Bureau of Labor Statistics, type: official, domains: [bls.gov]}
+  fed_register:   {name: Federal Register, type: official, domains: [federalregister.gov]}
+  white_house:    {name: The White House, type: official, domains: [whitehouse.gov]}
+  fed:            {name: Federal Reserve, type: official, domains: [federalreserve.gov]}
+  eia:            {name: U.S. Energy Information Administration, type: official, domains: [eia.gov]}
+  cisa:           {name: CISA, type: official, domains: [cisa.gov]}
+  nasa:           {name: NASA, type: official, domains: [nasa.gov]}
+  cdc:            {name: CDC, type: official, domains: [cdc.gov]}
+  usgs:           {name: U.S. Geological Survey, type: official, domains: [usgs.gov]}
+  pib:            {name: Press Information Bureau of India, type: official, domains: [pib.gov.in]}
+  rbi:            {name: Reserve Bank of India, type: official, domains: [rbi.org.in]}
+  ecb:            {name: European Central Bank, type: official, domains: [ecb.europa.eu]}
+  boe:            {name: Bank of England, type: official, domains: [bankofengland.co.uk]}
+  gov_uk:         {name: UK Government, type: official, domains: [gov.uk]}
+  un:             {name: United Nations News, type: official, domains: [un.org]}
+  who:            {name: World Health Organization, type: official, domains: [who.int]}
+  gdacs:          {name: Global Disaster Alert and Coordination System, type: official, domains: [gdacs.org]}
+
+  # --- research institutions
+  mit:            {name: MIT News, type: research, domains: [mit.edu]}
+  nature:         {name: Nature, type: research, domains: [nature.com]}
+
+  # --- data providers
+  yahoo:          {name: Yahoo Finance, type: data, domains: [finance.yahoo.com], page: "https://finance.yahoo.com/quote/{id}/"}
+  fred:           {name: "FRED, Federal Reserve Bank of St. Louis", type: data, domains: [stlouisfed.org], page: "https://fred.stlouisfed.org/series/{id}"}
+  football_data:  {name: football-data.org, type: data, domains: [football-data.org], page: "https://www.football-data.org/"}
+  cricket_data:   {name: CricketData.org, type: data, domains: [cricketdata.org], page: "https://cricketdata.org/"}
+
+  # --- international news. "owner" groups outlets that are not independent of each other
+  bbc:            {name: BBC, type: news, domains: [bbc.co.uk, bbc.com]}
+  guardian:       {name: The Guardian, type: news, domains: [theguardian.com]}
+  npr:            {name: NPR, type: news, domains: [npr.org]}
+  pbs:            {name: PBS NewsHour, type: news, domains: [pbs.org]}
+  ap:             {name: Associated Press, type: news, domains: [apnews.com]}
+  reuters:        {name: Reuters, type: news, domains: [reuters.com]}
+  nyt:            {name: The New York Times, type: news, domains: [nytimes.com]}
+  wapo:           {name: The Washington Post, type: news, domains: [washingtonpost.com]}
+  wsj:            {name: The Wall Street Journal, type: news, owner: Dow Jones, domains: [wsj.com]}
+  marketwatch:    {name: MarketWatch, type: news, owner: Dow Jones, domains: [marketwatch.com]}
+  ft:             {name: Financial Times, type: news, domains: [ft.com]}
+  bloomberg:      {name: Bloomberg, type: news, domains: [bloomberg.com]}
+  cnbc:           {name: CNBC, type: news, domains: [cnbc.com]}
+  politico:       {name: Politico, type: news, domains: [politico.com, politico.eu]}
+  aljazeera:      {name: Al Jazeera, type: news, domains: [aljazeera.com]}
+  dw:             {name: DW, type: news, domains: [dw.com]}
+  france24:       {name: France 24, type: news, domains: [france24.com]}
+  euronews:       {name: Euronews, type: news, domains: [euronews.com]}
+  scmp:           {name: South China Morning Post, type: news, domains: [scmp.com]}
+  meduza:         {name: Meduza, type: news, domains: [meduza.io]}
+  diplomat:       {name: The Diplomat, type: news, domains: [thediplomat.com]}
+
+  # --- Indian national news
+  hindu:          {name: The Hindu, type: news, owner: The Hindu Group, domains: [thehindu.com]}
+  businessline:   {name: The Hindu BusinessLine, type: news, owner: The Hindu Group, domains: [thehindubusinessline.com]}
+  indian_express: {name: The Indian Express, type: news, owner: Indian Express Group, domains: [indianexpress.com]}
+  fin_express:    {name: The Financial Express, type: news, owner: Indian Express Group, domains: [financialexpress.com]}
+  toi:            {name: The Times of India, type: news, owner: The Times Group, domains: [timesofindia.indiatimes.com]}
+  econ_times:     {name: The Economic Times, type: news, owner: The Times Group, domains: [economictimes.indiatimes.com]}
+  ht:             {name: Hindustan Times, type: news, owner: HT Media, domains: [hindustantimes.com]}
+  mint:           {name: Mint, type: news, owner: HT Media, domains: [livemint.com]}
+  ndtv:           {name: NDTV, type: news, domains: [ndtv.com]}
+  scroll:         {name: Scroll.in, type: news, domains: [scroll.in]}
+  theprint:       {name: ThePrint, type: news, domains: [theprint.in]}
+  bus_standard:   {name: Business Standard, type: news, domains: [business-standard.com]}
+  pti:            {name: Press Trust of India, type: news, domains: [ptinews.com]}
+  new_ind_exp:    {name: The New Indian Express, type: news, domains: [newindianexpress.com]}
+  statesman:      {name: The Statesman, type: news, domains: [thestatesman.com]}
+
+  # --- Indian regional news, used for state coverage
+  deccan_herald:  {name: Deccan Herald, type: news, domains: [deccanherald.com]}
+  deccan_chron:   {name: Deccan Chronicle, type: news, domains: [deccanchronicle.com]}
+  telegraph_in:   {name: The Telegraph India, type: news, domains: [telegraphindia.com]}
+  tribune:        {name: The Tribune, type: news, domains: [tribuneindia.com]}
+  free_press:     {name: The Free Press Journal, type: news, domains: [freepressjournal.in]}
+  hitavada:       {name: The Hitavada, type: news, domains: [thehitavada.com]}
+  orissa_post:    {name: Orissa Post, type: news, domains: [orissapost.com]}
+  onmanorama:     {name: Onmanorama, type: news, domains: [onmanorama.com]}
+  herald_goa:     {name: Herald Goa, type: news, domains: [heraldgoa.in]}
+  navhind:        {name: The Navhind Times, type: news, domains: [navhindtimes.in]}
+  greater_kashmir: {name: Greater Kashmir, type: news, domains: [greaterkashmir.com]}
+  assam_tribune:  {name: The Assam Tribune, type: news, domains: [assamtribune.com]}
+  sentinel:       {name: The Sentinel, type: news, domains: [sentinelassam.com]}
+  shillong_times: {name: The Shillong Times, type: news, domains: [theshillongtimes.com]}
+  morung:         {name: The Morung Express, type: news, domains: [morungexpress.com]}
+  nagaland_post:  {name: Nagaland Post, type: news, domains: [nagalandpost.com]}
+  imphal_free:    {name: Imphal Free Press, type: news, domains: [ifp.co.in]}
+  arunachal_times: {name: The Arunachal Times, type: news, domains: [arunachaltimes.in]}
+  eastmojo:       {name: EastMojo, type: news, domains: [eastmojo.com]}
+  sikkim_express: {name: Sikkim Express, type: news, domains: [sikkimexpress.com]}
+
+  # --- sport
+  cricinfo:       {name: ESPNcricinfo, type: news, owner: ESPN, domains: [espncricinfo.com, cricinfo.com]}
+  espn:           {name: ESPN, type: news, owner: ESPN, domains: [espn.com]}
+
+  # --- technology, science, health, environment, education
+  ars:            {name: Ars Technica, type: news, domains: [arstechnica.com]}
+  techcrunch:     {name: TechCrunch, type: news, domains: [techcrunch.com]}
+  verge:          {name: The Verge, type: news, domains: [theverge.com]}
+  tech_review:    {name: MIT Technology Review, type: news, domains: [technologyreview.com]}
+  bleeping:       {name: BleepingComputer, type: news, domains: [bleepingcomputer.com]}
+  krebs:          {name: Krebs on Security, type: news, domains: [krebsonsecurity.com]}
+  hacker_news:    {name: The Hacker News, type: news, domains: [thehackernews.com]}
+  the_record:     {name: The Record, type: news, domains: [therecord.media]}
+  sciencedaily:   {name: ScienceDaily, type: news, domains: [sciencedaily.com]}
+  stat:           {name: STAT, type: news, domains: [statnews.com]}
+  kff:            {name: KFF Health News, type: news, domains: [kffhealthnews.org]}
+  carbon_brief:   {name: Carbon Brief, type: news, domains: [carbonbrief.org]}
+  mongabay:       {name: Mongabay, type: news, domains: [mongabay.com]}
+  inside_higher:  {name: Inside Higher Ed, type: news, domains: [insidehighered.com]}
+  pie_news:       {name: The PIE News, type: news, domains: [thepienews.com]}
+
+feeds:
+  # --- world and general news
+  - {id: bbc_top, publisher: bbc, confirmed: true, url: "https://feeds.bbci.co.uk/news/rss.xml", for: {daily_news: International}}
+  - {id: bbc_world, publisher: bbc, confirmed: true, url: "https://feeds.bbci.co.uk/news/world/rss.xml", for: {daily_news: International, political: Global politics}}
+  - {id: npr_news, publisher: npr, confirmed: true, url: "https://feeds.npr.org/1001/rss.xml", for: {daily_news: "National: United States"}}
+  - {id: npr_world, publisher: npr, confirmed: true, url: "https://feeds.npr.org/1004/rss.xml", for: {political: Global politics}}
+  - {id: pbs_headlines, publisher: pbs, confirmed: true, url: "https://www.pbs.org/newshour/feeds/rss/headlines", for: {daily_news: "National: United States"}}
+  - {id: aljazeera_all, publisher: aljazeera, confirmed: true, url: "https://www.aljazeera.com/xml/rss/all.xml", for: {daily_news: International, political: Global politics}}
+  - {id: dw_all, publisher: dw, confirmed: true, url: "https://rss.dw.com/xml/rss-en-all", for: {daily_news: International, political: Global politics}}
+  - {id: france24_en, publisher: france24, confirmed: true, url: "https://www.france24.com/en/rss", for: {daily_news: International, political: Global politics}}
+  - {id: nyt_world, publisher: nyt, confirmed: true, url: "https://rss.nytimes.com/services/xml/rss/nyt/World.xml", for: {political: Global politics}}
+  - {id: un_news, publisher: un, confirmed: true, url: "https://news.un.org/feed/subscribe/en/news/all/rss.xml", for: {daily_news: International, political: Global politics}}
+
+  # --- politics by region
+  - {id: politico_us, publisher: politico, confirmed: true, url: "https://rss.politico.com/politics-news.xml", for: {political: Global politics}}
+  - {id: white_house_statements, publisher: white_house, confirmed: true, url: "https://www.whitehouse.gov/briefings-statements/feed/", for: {political: Global politics}}
+  - {id: white_house_actions, publisher: white_house, confirmed: true, url: "https://www.whitehouse.gov/presidential-actions/feed/", for: {political: Global politics, immigration: Other immigration}}
+  - {id: bbc_uk, publisher: bbc, confirmed: true, url: "https://feeds.bbci.co.uk/news/uk/rss.xml", for: {political: Global politics}}
+  - {id: politico_eu, publisher: politico, confirmed: true, url: "https://www.politico.eu/section/politics/feed/", for: {political: Global politics}}
+  - {id: gov_uk_news, publisher: gov_uk, confirmed: true, url: "https://www.gov.uk/search/news-and-communications.atom", for: {political: Global politics}}
+  - {id: bbc_middle_east, publisher: bbc, confirmed: true, url: "https://feeds.bbci.co.uk/news/world/middle_east/rss.xml", for: {political: Global politics}}
+  - {id: scmp_news, publisher: scmp, confirmed: true, url: "https://www.scmp.com/rss/91/feed/", for: {political: Global politics}}
+  - {id: meduza_en, publisher: meduza, confirmed: true, url: "https://meduza.io/rss/en/all", for: {political: Global politics}}
+  - {id: diplomat_all, publisher: diplomat, confirmed: true, url: "https://thediplomat.com/feed/", for: {political: Global politics}}
+
+  # --- India: national
+  - {id: hindu_national, publisher: hindu, confirmed: true, url: "https://www.thehindu.com/news/national/feeder/default.rss", for: {daily_news: "National: India", political: Indian politics}}
+  - {id: ie_india, publisher: indian_express, confirmed: true, url: "https://indianexpress.com/section/india/feed/", for: {daily_news: "National: India", political: Indian politics}}
+  - {id: ie_political_pulse, publisher: indian_express, confirmed: true, url: "https://indianexpress.com/section/political-pulse/feed/", for: {political: Indian politics}}
+  - {id: ndtv_top, publisher: ndtv, confirmed: true, url: "https://feeds.feedburner.com/ndtvnews-top-stories", for: {daily_news: "National: India", political: Indian politics}}
+  - {id: toi_india, publisher: toi, confirmed: true, url: "https://timesofindia.indiatimes.com/rssfeeds/-2128936835.cms", for: {daily_news: "National: India", political: Indian politics}}
+  - {id: scroll_all, publisher: scroll, confirmed: true, url: "https://feeds.feedburner.com/ScrollinArticles.rss", for: {political: Indian politics}}
+  - {id: pib_releases, publisher: pib, confirmed: true, timezone: Asia/Kolkata, url: "https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3", for: {political: Indian politics}}
+
+  # --- India: states (GDELT searches below cover the rest)
+  - {id: hindu_andhra, publisher: hindu, confirmed: true, url: "https://www.thehindu.com/news/national/andhra-pradesh/feeder/default.rss", for: {political: Indian state politics}}
+  - {id: hindu_karnataka, publisher: hindu, confirmed: true, url: "https://www.thehindu.com/news/national/karnataka/feeder/default.rss", for: {political: Indian state politics}}
+  - {id: hindu_kerala, publisher: hindu, confirmed: true, url: "https://www.thehindu.com/news/national/kerala/feeder/default.rss", for: {political: Indian state politics}}
+  - {id: hindu_tamil_nadu, publisher: hindu, confirmed: true, url: "https://www.thehindu.com/news/national/tamil-nadu/feeder/default.rss", for: {political: Indian state politics}}
+  - {id: hindu_telangana, publisher: hindu, confirmed: true, url: "https://www.thehindu.com/news/national/telangana/feeder/default.rss", for: {political: Indian state politics}}
+  - {id: hindu_other_states, publisher: hindu, confirmed: true, url: "https://www.thehindu.com/news/national/other-states/feeder/default.rss", for: {political: Indian state politics}}
+
+  # --- finance and economy
+  - {id: fed_press, publisher: fed, confirmed: true, url: "https://www.federalreserve.gov/feeds/press_all.xml", for: {financial: Central banks and interest rates}}
+  - {id: rbi_press, publisher: rbi, confirmed: true, timezone: Asia/Kolkata, url: "https://www.rbi.org.in/pressreleases_rss.xml", for: {financial: Central banks and interest rates}}
+  - {id: ecb_press, publisher: ecb, confirmed: true, url: "https://www.ecb.europa.eu/rss/press.html", for: {financial: Central banks and interest rates}}
+  - {id: boe_news, publisher: boe, confirmed: true, url: "https://www.bankofengland.co.uk/rss/news", for: {financial: Central banks and interest rates}}
+  - {id: bls_latest, publisher: bls, confirmed: true, url: "https://www.bls.gov/feed/bls_latest.rss", for: {financial: Inflation and jobs}}
+  - {id: eia_press, publisher: eia, confirmed: true, url: "https://www.eia.gov/rss/press_rss.xml", for: {financial: "Oil, gold and currencies"}}
+  - {id: eia_today, publisher: eia, confirmed: true, url: "https://www.eia.gov/rss/todayinenergy.xml", for: {financial: "Oil, gold and currencies"}}
+  - {id: cnbc_top, publisher: cnbc, confirmed: true, url: "https://www.cnbc.com/id/100003114/device/rss/rss.html", for: {financial: Stock markets, additional: Business, daily_news: Economy}}
+  - {id: marketwatch_top, publisher: marketwatch, confirmed: true, url: "https://feeds.content.dowjones.io/public/rss/mw_topstories", for: {financial: Stock markets}}
+  - {id: bbc_business, publisher: bbc, confirmed: true, url: "https://feeds.bbci.co.uk/news/business/rss.xml", for: {financial: Trade and tariffs, additional: Business, daily_news: Business}}
+  - {id: hindu_business, publisher: hindu, confirmed: true, url: "https://www.thehindu.com/business/feeder/default.rss", for: {financial: Stock markets}}
+  - {id: et_markets, publisher: econ_times, confirmed: true, url: "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms", for: {financial: Stock markets}}
+  - {id: mint_markets, publisher: mint, confirmed: true, url: "https://www.livemint.com/rss/markets", for: {financial: Stock markets}}
+
+  # --- US immigration
+  - {id: uscis_all, publisher: uscis, confirmed: true, timezone: America/New_York, url: "https://www.uscis.gov/news/rss-feed/59144", for: {immigration: Other immigration}}
+  - {id: dol_releases, publisher: dol, confirmed: true, timezone: America/New_York, url: "https://www.dol.gov/rss/releases.xml", for: {immigration: H-1B}}
+
+  # --- sport
+  - {id: bbc_cricket, publisher: bbc, confirmed: true, url: "https://feeds.bbci.co.uk/sport/cricket/rss.xml", for: {sports: Cricket}}
+  - {id: hindu_cricket, publisher: hindu, confirmed: true, url: "https://www.thehindu.com/sport/cricket/feeder/default.rss", for: {sports: Cricket}}
+  - {id: cricinfo_all, publisher: cricinfo, confirmed: true, url: "https://www.espncricinfo.com/rss/content/story/feeds/0.xml", for: {sports: Cricket}}
+  - {id: bbc_football, publisher: bbc, confirmed: true, url: "https://feeds.bbci.co.uk/sport/football/rss.xml", for: {sports: Football}}
+  - {id: espn_football, publisher: espn, confirmed: true, url: "https://www.espn.com/espn/rss/soccer/news", for: {sports: Football}}
+  - {id: hindu_football, publisher: hindu, confirmed: true, url: "https://www.thehindu.com/sport/football/feeder/default.rss", for: {sports: Football}}
+
+  # --- technology and AI
+  - {id: ars_tech, publisher: ars, confirmed: true, url: "https://feeds.arstechnica.com/arstechnica/technology-lab", for: {additional: Technology and AI, daily_news: Technology}}
+  - {id: techcrunch_all, publisher: techcrunch, confirmed: true, url: "https://techcrunch.com/feed/", for: {additional: Technology and AI, daily_news: Technology}}
+  - {id: verge_all, publisher: verge, confirmed: true, url: "https://www.theverge.com/rss/index.xml", for: {additional: Technology and AI, daily_news: Technology}}
+  - {id: verge_ai, publisher: verge, confirmed: true, url: "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml", for: {additional: Technology and AI}}
+  - {id: tech_review_all, publisher: tech_review, confirmed: true, url: "https://www.technologyreview.com/feed/", for: {additional: Technology and AI}}
+
+  # --- cybersecurity
+  - {id: cisa_advisories, publisher: cisa, confirmed: true, url: "https://www.cisa.gov/cybersecurity-advisories/all.xml", for: {additional: Cybersecurity}}
+  - {id: bleeping_all, publisher: bleeping, confirmed: true, url: "https://www.bleepingcomputer.com/feed/", for: {additional: Cybersecurity}}
+  - {id: krebs_all, publisher: krebs, confirmed: true, url: "https://krebsonsecurity.com/feed/", for: {additional: Cybersecurity}}
+  - {id: hacker_news_all, publisher: hacker_news, confirmed: true, url: "https://feeds.feedburner.com/TheHackersNews", for: {additional: Cybersecurity}}
+  - {id: the_record_all, publisher: the_record, confirmed: true, url: "https://therecord.media/feed", for: {additional: Cybersecurity}}
+
+  # --- science
+  - {id: bbc_science, publisher: bbc, confirmed: true, url: "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml", for: {additional: Science and research, daily_news: Environment and science}}
+  - {id: nature_all, publisher: nature, confirmed: true, url: "https://www.nature.com/nature.rss", for: {additional: Science and research}}
+  - {id: sciencedaily_all, publisher: sciencedaily, confirmed: true, url: "https://www.sciencedaily.com/rss/all.xml", for: {additional: Science and research}}
+  - {id: mit_research, publisher: mit, confirmed: true, url: "https://news.mit.edu/rss/research", for: {additional: Science and research}}
+  - {id: nasa_news, publisher: nasa, confirmed: true, url: "https://www.nasa.gov/feed/", for: {additional: Science and research}}
+
+  # --- health
+  - {id: who_news, publisher: who, confirmed: true, url: "https://www.who.int/rss-feeds/news-english.xml", for: {additional: Health}}
+  - {id: bbc_health, publisher: bbc, confirmed: true, url: "https://feeds.bbci.co.uk/news/health/rss.xml", for: {additional: Health}}
+  - {id: stat_all, publisher: stat, confirmed: true, url: "https://www.statnews.com/feed/", for: {additional: Health}}
+  - {id: kff_all, publisher: kff, confirmed: true, url: "https://kffhealthnews.org/feed/", for: {additional: Health}}
+
+  # --- environment and disasters
+  - {id: carbon_brief_all, publisher: carbon_brief, confirmed: true, url: "https://www.carbonbrief.org/feed/", for: {additional: Environment}}
+  - {id: mongabay_all, publisher: mongabay, confirmed: true, url: "https://news.mongabay.com/feed/", for: {additional: Environment}}
+  - {id: gdacs_alerts, publisher: gdacs, confirmed: true, skip: "^Green ", url: "https://www.gdacs.org/xml/rss.xml", for: {daily_news: Emergencies and disasters}}
+  - {id: usgs_quakes, publisher: usgs, confirmed: true, url: "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/significant_week.atom", for: {daily_news: Emergencies and disasters}}
+
+  # --- education
+  - {id: inside_higher_ed, publisher: inside_higher, confirmed: true, url: "https://www.insidehighered.com/rss.xml", for: {additional: Education, immigration: F-1 and OPT}}
+  - {id: pie_news_all, publisher: pie_news, confirmed: true, url: "https://thepienews.com/feed/", for: {additional: Education, immigration: F-1 and OPT}}
+
+# Official pages without a feed. The text is compared with the last visit and only
+# new passages are reported.
+pages:
+  - {id: sevp_whats_new, publisher: ice, confirmed: true, url: "https://www.ice.gov/sevis/whats-new", title: "SEVP: What's New", for: {immigration: F-1 and OPT}}
+  - {id: stem_opt_hub, publisher: dhs, confirmed: true, url: "https://studyinthestates.dhs.gov/stem-opt-hub", title: "Study in the States: STEM OPT Hub", for: {immigration: F-1 and OPT}}
+  - {id: h1b_registration, publisher: uscis, confirmed: true, url: "https://www.uscis.gov/working-in-the-united-states/temporary-workers/h-1b-specialty-occupations/h-1b-electronic-registration-process", title: "USCIS: H-1B electronic registration", for: {immigration: H-1B}}
+
+# Searches of the Federal Register, the US government's daily journal of rules.
+# No key needed. Status (proposed, final, in effect) is read from its own fields.
+federal_register:
+  days_back: 120
+  searches:
+    - {term: '"H-1B"', topic: H-1B}
+    - {term: '"specialty occupation"', topic: H-1B}
+    - {term: '"optional practical training"', topic: F-1 and OPT}
+    - {term: '"curricular practical training"', topic: F-1 and OPT}
+    - {term: '"Student and Exchange Visitor"', topic: F-1 and OPT}
+    - {term: '"nonimmigrant visa" interview', topic: Visas and consulates}
+
+# News searches through GDELT, a free index of world news. Only results from the
+# publishers listed above are used. GDELT allows one request every five seconds.
+news_searches:
+  - {id: immigration_news, agent: immigration, topic: H-1B, query: '("H-1B" OR "student visa" OR "optional practical training" OR "F-1 visa") sourcelang:english'}
+  - {id: tariff_news, agent: financial, topic: Trade and tariffs, query: '(tariffs OR "trade deal") (India OR China OR "European Union") sourcelang:english'}
+
+markets:
+  - {symbol: "^NSEI", name: NIFTY 50, group: Index, region: India}
+  - {symbol: "^BSESN", name: SENSEX, group: Index, region: India}
+  - {symbol: "^GSPC", name: S&P 500, group: Index, region: United States}
+  - {symbol: "^IXIC", name: NASDAQ Composite, group: Index, region: United States}
+  - {symbol: "^DJI", name: Dow Jones, group: Index, region: United States}
+  - {symbol: "^FTSE", name: FTSE 100, group: Index, region: United Kingdom}
+  - {symbol: "^GDAXI", name: DAX, group: Index, region: Germany}
+  - {symbol: "^N225", name: Nikkei 225, group: Index, region: Japan}
+  - {symbol: "^HSI", name: Hang Seng, group: Index, region: Hong Kong}
+  - {symbol: "^STOXX50E", name: Euro Stoxx 50, group: Index, region: Euro area}
+  - {symbol: "000001.SS", name: Shanghai Composite, group: Index, region: China}
+  - {symbol: "^AXJO", name: S&P/ASX 200, group: Index, region: Australia}
+  - {symbol: "BZ=F", name: Brent crude, group: Commodity, region: Global, unit: USD per barrel}
+  - {symbol: "CL=F", name: WTI crude, group: Commodity, region: Global, unit: USD per barrel}
+  - {symbol: "GC=F", name: Gold, group: Commodity, region: Global, unit: USD per ounce}
+  - {symbol: "INR=X", name: USD/INR, group: Currency, region: India, unit: rupees per dollar}
+  - {symbol: "EURUSD=X", name: EUR/USD, group: Currency, region: Euro area, unit: dollars per euro}
+  - {symbol: "JPY=X", name: USD/JPY, group: Currency, region: Japan, unit: yen per dollar}
+
+# Pairs measured for "how do these move together". lag 1 = the second market's next
+# trading day, because India closes before New York opens.
+market_pairs:
+  - {first: "^GSPC", second: "^NSEI", lag: 1}
+  - {first: "^IXIC", second: "^NSEI", lag: 1}
+  - {first: "BZ=F", second: "^NSEI", lag: 1}
+  - {first: "BZ=F", second: "INR=X", lag: 0}
+  - {first: "GC=F", second: "INR=X", lag: 0}
+  - {first: "^GSPC", second: "^N225", lag: 1}
+
+# Official US and exchange-rate figures. Needs a free FRED key.
+economy:
+  - {series: DFEDTARU, name: Fed funds target (upper limit), unit: "%", show: level}
+  - {series: CPIAUCSL, name: US inflation (CPI, 12 months), unit: "%", show: yearly_change}
+  - {series: UNRATE, name: US unemployment rate, unit: "%", show: level}
+  - {series: PAYEMS, name: US jobs added (month), unit: thousand, show: monthly_change}
+  - {series: DGS10, name: US 10-year Treasury yield, unit: "%", show: level}
+
+# Competitions on football-data.org's free plan. Needs a free token.
+football_competitions: {PL: Premier League, CL: UEFA Champions League, PD: La Liga, BL1: Bundesliga, SA: Serie A, FL1: Ligue 1}
+football_tables: [PL, PD]

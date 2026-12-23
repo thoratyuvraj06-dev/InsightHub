@@ -1,0 +1,3 @@
+# Text files stay the same on every system. The start files for Windows need Windows line ends.
+* text=auto
+*.bat text eol=crlf

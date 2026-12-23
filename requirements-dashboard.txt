@@ -1,0 +1,4 @@
+# Only for the detailed dashboard: python -m insighthub dashboard
+-r requirements.txt
+streamlit>=1.68,<2
+plotly>=6.1,<8
