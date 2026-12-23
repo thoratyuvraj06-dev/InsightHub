@@ -4,7 +4,9 @@ By Yuvraj Thorat
 
 Eight AI agents make a daily news briefing and answer questions, in a pixel-art office where you can watch them work. Six specialists collect news and data, a source checker compares every sentence with the source it cites, and a main agent writes the report. Every sentence is labeled fact, analysis or forecast and links to where it came from.
 
-![The office on a computer and on a phone, with invented sample news](docs/office.png)
+**[Watch the demo](https://thoratyuvraj06-dev.github.io/InsightHub/)** in your browser. It plays a recorded briefing with invented news.
+
+[![The office on a computer and on a phone, with invented sample news](docs/office.png)](https://thoratyuvraj06-dev.github.io/InsightHub/)
 
 ## Start
 
@@ -46,7 +48,7 @@ A full briefing sends roughly 130 requests to OpenAI. With the default models th
 
 You need this only to put InsightHub or its demo online. With [GitHub Desktop](https://desktop.github.com):
 
-1. Sign in, choose **File > Add local repository** and pick this folder.
+1. Sign in, choose **File > Add local repository**, pick this folder and press **Add repository**.
 2. It says that the folder is not a Git repository yet. Click **create a repository** in that message, then **Create repository**.
 3. Press **Publish repository**. Untick **Keep this code private** if others may see the code. The demo on GitHub Pages needs that on a free account.
 
@@ -90,7 +92,7 @@ The folder `demo` is a page anyone can open to watch the example. It plays a rec
 - **With GitHub Pages:** put the code on GitHub, in a public repository. On github.com, open the repository's **Settings > Pages**, choose the branch `main` and the folder `/ (root)`, and press **Save**. After some minutes the demo is at `https://YOUR-NAME.github.io/YOUR-REPOSITORY/`. Add that address to the repository's **About** box too, so that visitors find it.
 - **Without GitHub:** sign in at [Netlify Drop](https://app.netlify.com/drop) and drag the `demo` folder onto the page. If others can't open the address, look for **Who can see it** in the project's settings.
 
-A shared link shows a picture once the demo knows its address. Run `python -m office.make_demo --address https://YOUR-NAME.github.io/YOUR-REPOSITORY/demo` (for Netlify, the address it gave you) and upload the change.
+A shared link shows a picture if the demo knows its own address. If yours differs, change `ADDRESS` in `office/make_demo.py`, run `python -m office.make_demo` and upload the change.
 
 ## Commands
 

@@ -4,7 +4,7 @@ import re
 
 import pytest
 
-from office.make_demo import DEMO, PAGE, ROOT, demo_page, front_page, make, plain_scripts
+from office.make_demo import ADDRESS, DEMO, PAGE, ROOT, demo_page, front_page, make, plain_scripts
 
 HTML = (PAGE / "index.html").read_text(encoding="utf-8")
 
@@ -19,16 +19,11 @@ def contents(folder):
     }
 
 
-def without_address(html):
-    return re.sub(r'<meta (?:property="og:(?:url|image)"|name="twitter:card") .*>\n', "", html)
-
-
 def test_the_demo_is_up_to_date(tmp_path):
     fresh, kept = contents(make(tmp_path)), contents(DEMO)
-    kept["index.html"] = without_address(kept["index.html"])
     different = [name for name in fresh if fresh[name] != kept.get(name)]  # an old file that nothing uses does no harm
     assert not different, f"run: python -m office.make_demo ({different})"
-    assert front_page() == without_address((ROOT / "index.html").read_text(encoding="utf-8"))
+    assert front_page() == (ROOT / "index.html").read_text(encoding="utf-8")
 
 
 def test_visitors_get_no_password_field_and_no_settings():
@@ -38,11 +33,10 @@ def test_visitors_get_no_password_field_and_no_settings():
         assert private in HTML and private not in page, private
 
 
-def test_with_an_address_a_shared_link_shows_a_picture():
-    for page in (demo_page(HTML, "https://sample.github.io/InsightHub/demo/"), front_page("https://sample.github.io/InsightHub/demo")):
-        assert '<meta property="og:image" content="https://sample.github.io/InsightHub/demo/preview.png">' in page
-    assert "og:image" not in demo_page(HTML) + front_page()  # a shared link needs the full address of its picture
-    assert (DEMO / "preview.png").read_bytes()[:4] == b"\x89PNG"
+def test_a_shared_link_shows_a_picture():
+    for page in (demo_page(HTML), front_page()):
+        assert f'<meta property="og:image" content="{ADDRESS}/preview.png">' in page
+    assert ADDRESS.startswith("https://") and (DEMO / "preview.png").read_bytes()[:4] == b"\x89PNG"
 
 
 def test_the_demo_also_opens_with_a_double_click():

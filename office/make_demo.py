@@ -6,13 +6,11 @@ example.
 
 index.html in the main folder only leads to the demo. GitHub Pages shows it at the project's short address.
 
-When the demo is online, add its address, so that a shared link shows a picture:
-    python -m office.make_demo --address https://your-name.github.io/InsightHub/demo
+If the demo moves to another address, change ADDRESS below, so that a shared link keeps its picture.
 """
 
 from __future__ import annotations
 
-import argparse
 import re
 import shutil
 from pathlib import Path
@@ -20,6 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).parent.parent
 PAGE = Path(__file__).parent / "page"
 DEMO = ROOT / "demo"
+ADDRESS = "https://thoratyuvraj06-dev.github.io/InsightHub/demo"  # where the demo is online
 COPIED = ("app.css", "CREDITS.txt", "fonts", "img", "icons/icon-180.png", "icons/icon-192.png")
 TITLE = "InsightHub AI by Yuvraj Thorat"
 ABOUT = "Watch eight AI agents make a news briefing in a pixel-art office. One of them checks every sentence against its source."
@@ -33,22 +32,15 @@ def cut(html: str, start: str, end: str, new: str) -> str:
     return html[:first] + new + html[html.index(end, first) + len(end) :]
 
 
-def link_preview(address: str = "") -> str:
+def link_preview() -> str:
     """What LinkedIn and others show for a shared link. They need the full address of the picture."""
-    lines = [
-        f'<meta name="description" content="{ABOUT}">',
-        f'<meta property="og:title" content="{TITLE}">',
-        f'<meta property="og:description" content="{ABOUT}">',
-        '<meta property="og:type" content="website">',
-    ]
-    if address:
-        address = address.rstrip("/")
-        lines += [
-            f'<meta property="og:url" content="{address}/">',
-            f'<meta property="og:image" content="{address}/preview.png">',
-            '<meta name="twitter:card" content="summary_large_image">',
-        ]
-    return "\n".join(lines)
+    return f"""<meta name="description" content="{ABOUT}">
+<meta property="og:title" content="{TITLE}">
+<meta property="og:description" content="{ABOUT}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{ADDRESS}/">
+<meta property="og:image" content="{ADDRESS}/preview.png">
+<meta name="twitter:card" content="summary_large_image">"""
 
 
 def plain_scripts(folder: Path = PAGE / "js") -> dict[str, str]:
@@ -69,11 +61,11 @@ def plain_scripts(folder: Path = PAGE / "js") -> dict[str, str]:
     return scripts
 
 
-def demo_page(html: str, address: str = "") -> str:
+def demo_page(html: str) -> str:
     """The page without what only its owner can use: signing in, settings and installing."""
     html = cut(html, "<html", ">", '<html lang="en" data-demo>')
     html = cut(html, "<title>", "</title>", f"<title>{TITLE}</title>")
-    html = cut(html, '<meta name="description"', ">", link_preview(address))
+    html = cut(html, '<meta name="description"', ">", link_preview())
     html = cut(html, '<link rel="manifest"', ">\n", "")
     html = cut(html, '<button type="button" class="go" id="play">', "</button>", '<button type="button" class="go" id="play">Watch the agents work</button>')
     html = cut(
@@ -102,13 +94,13 @@ def demo_page(html: str, address: str = "") -> str:
     )
 
 
-def front_page(address: str = "") -> str:
+def front_page() -> str:
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <title>{TITLE}</title>
-{link_preview(address)}
+{link_preview()}
 <meta http-equiv="refresh" content="0; url=demo/index.html">
 </head>
 <body><p><a href="demo/index.html">Watch the demo of InsightHub AI</a></p></body>
@@ -116,13 +108,13 @@ def front_page(address: str = "") -> str:
 """
 
 
-def make(root: Path = ROOT, address: str = "") -> Path:
+def make(root: Path = ROOT) -> Path:
     folder = root / "demo"
     if folder.exists():
         shutil.rmtree(folder)
     texts = {
-        root / "index.html": front_page(address),
-        folder / "index.html": demo_page((PAGE / "index.html").read_text(encoding="utf-8"), address),
+        root / "index.html": front_page(),
+        folder / "index.html": demo_page((PAGE / "index.html").read_text(encoding="utf-8")),
         folder / "js" / "example.js": f"window.RECORDING = {(PAGE / 'example.json').read_text(encoding='utf-8').strip()};\n",
         **{folder / "js" / name: code for name, code in plain_scripts().items()},
     }
@@ -138,7 +130,5 @@ def make(root: Path = ROOT, address: str = "") -> Path:
 
 
 if __name__ == "__main__":
-    options = argparse.ArgumentParser(description="Makes the demo page in demo/.")
-    options.add_argument("--address", default="", help="where the demo is, for example https://your-name.github.io/InsightHub/demo")
-    made = make(address=options.parse_args().address)
+    made = make()
     print(f"{sum(f.is_file() for f in made.rglob('*'))} files in {made}")
